@@ -1,112 +1,112 @@
 city,country,ward,kmeans,cluster_name
-Moscow,Russia,1,1,Low-cost
-London,United Kingdom,2,2,Expensive
-Paris,France,2,2,Expensive
-Madrid,Spain,1,2,Low-cost
-Barcelona,Spain,1,2,Low-cost
-Berlin,Germany,2,2,Expensive
-Rome,Italy,2,2,Expensive
+Moscow,Russia,3,2,Expensive
+London,United Kingdom,3,3,Expensive
+Paris,France,3,3,Expensive
+Madrid,Spain,2,2,Medium
+Barcelona,Spain,2,2,Medium
+Berlin,Germany,3,3,Expensive
+Rome,Italy,3,3,Expensive
 Kyiv,Ukraine,1,1,Low-cost
 Minsk,Belarus,1,1,Low-cost
-Vienna,Austria,2,2,Expensive
+Vienna,Austria,3,3,Expensive
 Bucharest,Romania,1,1,Low-cost
-Hamburg,Germany,2,2,Expensive
-Brussels,Belgium,2,2,Expensive
-Warsaw,Poland,1,1,Low-cost
+Hamburg,Germany,3,3,Expensive
+Brussels,Belgium,3,3,Expensive
+Warsaw,Poland,1,2,Low-cost
 Budapest,Hungary,1,1,Low-cost
 Novosibirsk,Russia,1,1,Low-cost
-Munich,Germany,2,2,Expensive
+Munich,Germany,3,3,Expensive
 Yekaterinburg,Russia,1,1,Low-cost
 Kharkiv,Ukraine,1,1,Low-cost
-Belgrade,Serbia,1,1,Low-cost
-Milan,Italy,2,2,Expensive
-Prague,Czech Republic,1,2,Low-cost
-Sofia,Bulgaria,1,1,Low-cost
-Birmingham,United Kingdom,2,2,Expensive
-Copenhagen,Denmark,3,3,Very expensive
+Belgrade,Serbia,1,2,Low-cost
+Milan,Italy,4,3,Very expensive
+Prague,Czech Republic,2,2,Medium
+Sofia,Bulgaria,1,2,Low-cost
+Birmingham,United Kingdom,2,2,Medium
+Copenhagen,Denmark,4,4,Very expensive
 Odesa,Ukraine,1,1,Low-cost
-Stockholm,Sweden,2,2,Expensive
-Zagreb,Croatia,1,1,Low-cost
-Amsterdam,Netherlands,2,2,Expensive
-Helsinki,Finland,2,2,Expensive
-Athens,Greece,1,2,Low-cost
-Oslo,Norway,3,3,Very expensive
+Stockholm,Sweden,4,3,Very expensive
+Zagreb,Croatia,2,2,Medium
+Amsterdam,Netherlands,3,3,Expensive
+Helsinki,Finland,3,3,Expensive
+Athens,Greece,2,2,Medium
+Oslo,Norway,4,4,Very expensive
 Skopje,North Macedonia,1,1,Low-cost
 Chisinau,Moldova,1,1,Low-cost
-Riga,Latvia,1,2,Low-cost
-Vilnius,Lithuania,1,1,Low-cost
-Dublin,Ireland,2,2,Expensive
-Tallinn,Estonia,1,2,Low-cost
-Lisbon,Portugal,1,2,Low-cost
+Riga,Latvia,2,2,Medium
+Vilnius,Lithuania,2,2,Medium
+Dublin,Ireland,3,3,Expensive
+Tallinn,Estonia,2,2,Medium
+Lisbon,Portugal,2,2,Medium
 Tirana,Albania,1,1,Low-cost
-Bratislava,Slovakia,1,1,Low-cost
-Nicosia,Cyprus,2,2,Expensive
-Ljubljana,Slovenia,1,2,Low-cost
+Bratislava,Slovakia,2,2,Medium
+Nicosia,Cyprus,3,2,Expensive
+Ljubljana,Slovenia,2,2,Medium
 Sarajevo,Bosnia And Herzegovina,1,1,Low-cost
 Podgorica,Montenegro,1,1,Low-cost
-Bern,Switzerland,3,3,Very expensive
-Luxembourg,Luxembourg,3,3,Very expensive
-Reykjavik,Iceland,3,3,Very expensive
-Valletta,Malta,2,2,Expensive
+Bern,Switzerland,4,4,Very expensive
+Luxembourg,Luxembourg,4,3,Very expensive
+Reykjavik,Iceland,4,4,Very expensive
+Valletta,Malta,3,3,Expensive
 Pristina,Kosovo (Disputed Territory),1,1,Low-cost
-Naples,Italy,2,2,Expensive
-Marseille,France,2,2,Expensive
-Leeds,United Kingdom,2,2,Expensive
-Valencia,Spain,1,1,Low-cost
+Naples,Italy,2,2,Medium
+Marseille,France,2,2,Medium
+Leeds,United Kingdom,3,3,Expensive
+Valencia,Spain,2,2,Medium
 Lodz,Poland,1,1,Low-cost
 Wroclaw,Poland,1,1,Low-cost
-Rotterdam,Netherlands,2,2,Expensive
-Gothenburg,Sweden,2,2,Expensive
-Antwerp,Belgium,2,2,Expensive
-Lyon,France,2,2,Expensive
-Zurich,Switzerland,3,3,Very expensive
-Brno,Czech Republic,1,1,Low-cost
+Rotterdam,Netherlands,3,3,Expensive
+Gothenburg,Sweden,3,3,Expensive
+Antwerp,Belgium,3,3,Expensive
+Lyon,France,3,3,Expensive
+Zurich,Switzerland,4,4,Very expensive
+Brno,Czech Republic,2,2,Medium
 Novi Sad,Serbia,1,1,Low-cost
 Plovdiv,Bulgaria,1,1,Low-cost
 Varna,Bulgaria,1,1,Low-cost
-Utrecht,Netherlands,2,2,Expensive
+Utrecht,Netherlands,3,3,Expensive
 Brest,Belarus,1,1,Low-cost
-Thessaloniki,Greece,1,2,Low-cost
+Thessaloniki,Greece,2,2,Medium
 Cluj-Napoca,Romania,1,1,Low-cost
 Timisoara,Romania,1,1,Low-cost
-Vila Nova de Gaia,Portugal,1,1,Low-cost
-Graz,Austria,2,2,Expensive
-Kaunas,Lithuania,1,1,Low-cost
-Ostrava,Czech Republic,1,1,Low-cost
-Malmo,Sweden,2,2,Expensive
-Espoo,Finland,2,3,Expensive
-Gent,Belgium,2,2,Expensive
-Bergen,Norway,3,3,Very expensive
-Porto,Portugal,1,1,Low-cost
-Limassol,Cyprus,2,2,Expensive
-Aarhus,Denmark,3,3,Very expensive
-Kosice,Slovakia,1,1,Low-cost
-Tampere,Finland,2,2,Expensive
-Geneva,Switzerland,3,3,Very expensive
-Cork,Ireland,2,2,Expensive
-Linz,Austria,2,2,Expensive
+Vila Nova de Gaia,Portugal,2,2,Medium
+Graz,Austria,3,3,Expensive
+Kaunas,Lithuania,2,2,Medium
+Ostrava,Czech Republic,2,2,Medium
+Malmo,Sweden,3,3,Expensive
+Espoo,Finland,4,3,Very expensive
+Gent,Belgium,2,3,Medium
+Bergen,Norway,4,4,Very expensive
+Porto,Portugal,2,2,Medium
+Limassol,Cyprus,3,3,Expensive
+Aarhus,Denmark,4,3,Very expensive
+Kosice,Slovakia,2,2,Medium
+Tampere,Finland,3,3,Expensive
+Geneva,Switzerland,4,4,Very expensive
+Cork,Ireland,3,3,Expensive
+Linz,Austria,3,3,Expensive
 Debrecen,Hungary,1,1,Low-cost
 Banja Luka,Bosnia And Herzegovina,1,1,Low-cost
-Trondheim,Norway,3,3,Very expensive
+Trondheim,Norway,4,4,Very expensive
 Nis,Serbia,1,1,Low-cost
-Split,Croatia,1,1,Low-cost
-Patra,Greece,1,1,Low-cost
-Klaipeda,Lithuania,1,1,Low-cost
-Odense,Denmark,3,3,Very expensive
+Split,Croatia,1,2,Low-cost
+Patra,Greece,2,2,Medium
+Klaipeda,Lithuania,1,2,Low-cost
+Odense,Denmark,4,4,Very expensive
 Mostar,Bosnia And Herzegovina,1,1,Low-cost
 Szeged,Hungary,1,1,Low-cost
 Tetovo,North Macedonia,1,1,Low-cost
 Vlore,Albania,1,1,Low-cost
 Rijeka,Croatia,1,1,Low-cost
 Durres,Albania,1,1,Low-cost
-Maribor,Slovenia,1,1,Low-cost
-Tartu,Estonia,1,1,Low-cost
+Maribor,Slovenia,2,2,Medium
+Tartu,Estonia,2,2,Medium
 Presov,Slovakia,1,1,Low-cost
-Galway,Ireland,2,2,Expensive
+Galway,Ireland,3,3,Expensive
 Bitola,North Macedonia,1,1,Low-cost
-Liepaja,Latvia,1,1,Low-cost
-Larnaca,Cyprus,2,2,Expensive
-Celje,Slovenia,1,1,Low-cost
-Sliema,Malta,2,2,Expensive
+Liepaja,Latvia,2,2,Medium
+Larnaca,Cyprus,3,3,Expensive
+Celje,Slovenia,2,2,Medium
+Sliema,Malta,3,2,Expensive
 Budva,Montenegro,1,1,Low-cost
-Gzira,Malta,2,2,Expensive
+Gzira,Malta,3,3,Expensive

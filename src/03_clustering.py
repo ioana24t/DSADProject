@@ -4,63 +4,59 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 import seaborn as sns
-from scipy.cluster.hierarchy import cophenet, dendrogram, fcluster, linkage
-from scipy.spatial.distance import pdist
-from scipy.stats import kruskal
+from scipy.cluster.hierarchy import dendrogram, fcluster, linkage
 from sklearn.cluster import KMeans
-from sklearn.decomposition import PCA
-from sklearn.metrics import adjusted_rand_score, silhouette_samples, silhouette_score
-from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import adjusted_rand_score, silhouette_score
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output"
-OUT.mkdir(exist_ok=True)
 
-K = 3  # number of clusters
-NAMES = {1: "Low-cost", 2: "Expensive", 3: "Very expensive"}
-COLORS = {1: "#2a9d8f", 2: "#e9a23b", 3: "#c8443c"}
+K = 4  # number of clusters
+NAMES = {1: "Low-cost", 2: "Medium", 3: "Expensive", 4: "Very expensive"}
+COLORS = {1: "#2a9d8f", 2: "#4a7fb5", 3: "#e9a23b", 4: "#c8443c"}
 
-
-def order_by_price(labels, Z):
-    """Renumber the clusters 1, 2, 3... from the cheapest to the most expensive."""
-    means = pd.Series(Z.mean(axis=1)).groupby(labels).mean().sort_values()
-    new_number = {old: i + 1 for i, old in enumerate(means.index)}
-    return np.array([new_number[c] for c in labels])
-
-
-# Load the data and standardise it
+# Load the clean data and the PCA scores (created by 02_pca.py)
 df = pd.read_csv(ROOT / "data" / "cities_clean.csv")
-X = df.drop(columns=["city", "country", "salary"])
-Z = StandardScaler().fit_transform(X)
-print("Cities and variables used:", Z.shape)
+variables = list(df.columns[2:])
+scores = pd.read_csv(ROOT / "data" / "pca_scores.csv")
+df = df.merge(scores, on=["city", "country"])
+C = df[["PC1", "PC2"]].to_numpy()
+print("Cities and components used:", C.shape)
+
+
+def order_by_price(labels):
+    """Renumber the clusters 1, 2, 3... from the lowest to the highest PC1."""
+    means = df["PC1"].groupby(labels).mean().sort_values()
+    new_number = {old: i + 1 for i, old in enumerate(means.index)}
+    return [new_number[c] for c in labels]
+
 
 # Hierarchical clustering (Ward method)
-H = linkage(Z, method="ward")
-print("Cophenetic correlation:", round(cophenet(H, pdist(Z))[0], 3))
+H = linkage(C, method="ward")
 
 # Compare different numbers of clusters
 rows = []
 for k in range(2, 9):
     ward_k = fcluster(H, k, criterion="maxclust")
-    km_k = KMeans(n_clusters=k, n_init=20, random_state=42).fit(Z)
+    km_k = KMeans(n_clusters=k, n_init=20, random_state=42).fit(C)
     rows.append({
         "k": k,
         "inertia": km_k.inertia_,
-        "silhouette_ward": silhouette_score(Z, ward_k),
-        "silhouette_kmeans": silhouette_score(Z, km_k.labels_),
+        "silhouette_ward": silhouette_score(C, ward_k),
+        "silhouette_kmeans": silhouette_score(C, km_k.labels_),
+        "rand_index": adjusted_rand_score(ward_k, km_k.labels_),
     })
-scores = pd.DataFrame(rows).set_index("k").round(3)
-scores.to_csv(OUT / "cluster_number_scores.csv")
-print("\nScores for each number of clusters:\n", scores)
+table = pd.DataFrame(rows).set_index("k").round(3)
+table.to_csv(OUT / "cluster_number_scores.csv")
+print("\nScores for each number of clusters:\n", table)
 
 fig, ax = plt.subplots(1, 2, figsize=(11, 4))
-ax[0].plot(scores.index, scores["inertia"], marker="o")
+ax[0].plot(table.index, table["inertia"], marker="o")
 ax[0].set(title="Elbow method (K-means)", xlabel="Number of clusters", ylabel="Inertia")
-ax[1].plot(scores.index, scores["silhouette_ward"], marker="o", label="Ward")
-ax[1].plot(scores.index, scores["silhouette_kmeans"], marker="s", label="K-means")
+ax[1].plot(table.index, table["silhouette_ward"], marker="o", label="Ward")
+ax[1].plot(table.index, table["silhouette_kmeans"], marker="s", label="K-means")
 ax[1].set(title="Average silhouette", xlabel="Number of clusters", ylabel="Silhouette")
 ax[1].legend()
 for a in ax:
@@ -82,60 +78,42 @@ fig.savefig(OUT / "dendrogram.png", dpi=150)
 plt.close(fig)
 
 # Final clusters with both methods
-df["ward"] = order_by_price(fcluster(H, K, criterion="maxclust"), Z)
-kmeans = KMeans(n_clusters=K, n_init=20, random_state=42).fit(Z)
-df["kmeans"] = order_by_price(kmeans.labels_, Z)
+df["ward"] = order_by_price(fcluster(H, K, criterion="maxclust"))
+df["kmeans"] = order_by_price(
+    KMeans(n_clusters=K, n_init=20, random_state=42).fit(C).labels_)
 df["cluster_name"] = df["ward"].map(NAMES)
-
 print("\nWard (rows) vs K-means (columns):\n", pd.crosstab(df["ward"], df["kmeans"]))
 print("Adjusted Rand index:", round(adjusted_rand_score(df["ward"], df["kmeans"]), 3))
-print("Cities placed differently:",
-      df.loc[df["ward"] != df["kmeans"], "city"].tolist())
 df[["city", "country", "ward", "kmeans", "cluster_name"]].to_csv(
     OUT / "city_clusters.csv", index=False)
 
-# Silhouette of each city
-df["silhouette"] = silhouette_samples(Z, df["ward"])
-print("\nAverage silhouette per cluster:\n", df.groupby("ward")["silhouette"].mean().round(3))
-print("Cities with negative silhouette:", df.loc[df["silhouette"] < 0, "city"].tolist())
-
-# Salary was not used in the clustering, so this is an independent check
-stat, p = kruskal(*[df.loc[df["ward"] == c, "salary"] for c in range(1, K + 1)])
-print(f"\nKruskal-Wallis for salary: H = {stat:.1f}, p = {p:.2g}")
-
-# Profile of each cluster
-profile = df.groupby("ward")[list(X.columns) + ["salary"]].mean().round(2)
+# Profile of each cluster, using the original prices
+profile = df.groupby("ward")[variables].mean().round(2)
 profile.insert(0, "cities", df["ward"].value_counts().sort_index())
 profile.index = [NAMES[c] for c in profile.index]
 profile.T.to_csv(OUT / "cluster_profile.csv")
-print("\nAverage values per cluster:\n", profile.T)
+print("\nAverage values per cluster:\n", profile.T.to_string())
 
-z_means = pd.DataFrame(Z, columns=X.columns).groupby(df["ward"]).mean()
+Z = (df[variables] - df[variables].mean()) / df[variables].std(ddof=0)
+z_means = Z.groupby(df["ward"]).mean()
 z_means.index = [NAMES[c] for c in z_means.index]
 fig, ax = plt.subplots(figsize=(8, 7))
 sns.heatmap(z_means.T, annot=True, fmt=".2f", cmap="RdBu_r", center=0, ax=ax)
-ax.set(title="Cluster profile (standardised averages, 0 = European average)", ylabel="")
+ax.set(title="Cluster profile (0 = average of all cities)", ylabel="")
 fig.tight_layout()
 fig.savefig(OUT / "cluster_profile.png", dpi=150)
 plt.close(fig)
 
-# Clusters on the first two principal components
-pca = PCA(n_components=2).fit(Z)
-points = pca.transform(Z)
-if np.corrcoef(points[:, 0], Z.mean(axis=1))[0, 1] < 0:
-    points[:, 0] *= -1  # the sign of a component is arbitrary: right = expensive
-share = pca.explained_variance_ratio_ * 100
-
+# Map of the clusters on the two components
 fig, ax = plt.subplots(figsize=(12, 8))
 for c in range(1, K + 1):
-    mask = (df["ward"] == c).to_numpy()
-    ax.scatter(points[mask, 0], points[mask, 1], color=COLORS[c],
-               label=f"{NAMES[c]} ({mask.sum()} cities)")
-for (x, y), city in zip(points, df["city"]):
+    group = df[df["ward"] == c]
+    ax.scatter(group["PC1"], group["PC2"], color=COLORS[c],
+               label=f"{NAMES[c]} ({len(group)} cities)")
+for city, x, y in zip(df["city"], df["PC1"], df["PC2"]):
     ax.annotate(city, (x, y), fontsize=7, xytext=(3, 3), textcoords="offset points")
-ax.set(title="City clusters on the first two principal components",
-       xlabel=f"PC1 ({share[0]:.1f}% of variance)",
-       ylabel=f"PC2 ({share[1]:.1f}% of variance)")
+ax.set(title="City clusters on the two principal components",
+       xlabel="PC1: general price level", ylabel="PC2: energy and transport")
 ax.legend()
 fig.tight_layout()
 fig.savefig(OUT / "clusters_pca.png", dpi=150)
