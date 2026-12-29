@@ -1,5 +1,5 @@
 # DSADProject
-PCA and Cluster analysis of prices in European cities
+
 # Price Profiles of European Cities
 
 PCA and cluster analysis of the cost of living in 111 European cities.
