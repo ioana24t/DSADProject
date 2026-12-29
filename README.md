@@ -10,19 +10,6 @@ PCA and cluster analysis of the cost of living in 111 European cities.
 
 Which European cities have similar price profiles, and what drives the differences between them?
 
-- PCA shows -the main dimensions behind the prices.
-- Cluster analysis -groups the cities with similar profiles.
-
-# Price Profiles of European Cities
-
-PCA and cluster analysis of the cost of living in 111 European cities.
-
-**Authors:** Ioana Tiron, Nicolas Tudose, Florina Vadineanu
-
-## 1. Research question
-
-Which European cities have similar price profiles, and what drives the differences between them?
-
 - PCA shows the main dimensions behind the prices.
 - Cluster analysis groups the cities with similar profiles.
 
