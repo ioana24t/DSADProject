@@ -13,9 +13,10 @@ from sklearn.metrics import adjusted_rand_score, silhouette_score
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output"
 
-K = 4  # number of clusters
-NAMES = {1: "Low-cost", 2: "Medium", 3: "Expensive", 4: "Very expensive"}
-COLORS = {1: "#2a9d8f", 2: "#4a7fb5", 3: "#e9a23b", 4: "#c8443c"}
+K = 5  # number of clusters
+NAMES = {1: "Low-cost", 2: "Medium", 3: "Expensive",
+         4: "High transport and utilities", 5: "Very expensive"}
+COLORS = {1: "#2a9d8f", 2: "#4a7fb5", 3: "#e9a23b", 4: "#8e5ea2", 5: "#c8443c"}
 
 # Load the clean data and the PCA scores (created by 02_pca.py)
 df = pd.read_csv(ROOT / "data" / "cities_clean.csv")

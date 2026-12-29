@@ -1,20 +1,20 @@
 city,country,ward,kmeans,cluster_name
 Moscow,Russia,3,2,Expensive
-London,United Kingdom,3,3,Expensive
+London,United Kingdom,4,4,High transport and utilities
 Paris,France,3,3,Expensive
 Madrid,Spain,2,2,Medium
 Barcelona,Spain,2,2,Medium
-Berlin,Germany,3,3,Expensive
+Berlin,Germany,4,4,High transport and utilities
 Rome,Italy,3,3,Expensive
 Kyiv,Ukraine,1,1,Low-cost
 Minsk,Belarus,1,1,Low-cost
 Vienna,Austria,3,3,Expensive
-Bucharest,Romania,1,2,Low-cost
-Hamburg,Germany,3,3,Expensive
+Bucharest,Romania,1,1,Low-cost
+Hamburg,Germany,4,4,High transport and utilities
 Brussels,Belgium,3,3,Expensive
 Warsaw,Poland,1,2,Low-cost
 Budapest,Hungary,1,1,Low-cost
-Munich,Germany,3,3,Expensive
+Munich,Germany,4,4,High transport and utilities
 Kharkiv,Ukraine,1,1,Low-cost
 Belgrade,Serbia,1,2,Low-cost
 Milan,Italy,3,3,Expensive
@@ -23,48 +23,48 @@ Sofia,Bulgaria,1,2,Low-cost
 Kazan,Russia,1,1,Low-cost
 Nizhniy Novgorod,Russia,1,1,Low-cost
 Birmingham,United Kingdom,2,2,Medium
-Copenhagen,Denmark,4,4,Very expensive
+Copenhagen,Denmark,5,5,Very expensive
 Odesa,Ukraine,1,1,Low-cost
-Stockholm,Sweden,4,3,Very expensive
+Stockholm,Sweden,5,3,Very expensive
 Zagreb,Croatia,2,2,Medium
-Amsterdam,Netherlands,3,3,Expensive
+Amsterdam,Netherlands,4,4,High transport and utilities
 Helsinki,Finland,3,3,Expensive
 Athens,Greece,2,2,Medium
-Oslo,Norway,4,4,Very expensive
+Oslo,Norway,5,5,Very expensive
 Skopje,North Macedonia,1,1,Low-cost
 Chisinau,Moldova,1,1,Low-cost
 Riga,Latvia,2,2,Medium
 Vilnius,Lithuania,2,2,Medium
-Dublin,Ireland,3,3,Expensive
+Dublin,Ireland,4,4,High transport and utilities
 Tallinn,Estonia,2,2,Medium
 Lisbon,Portugal,2,2,Medium
 Tirana,Albania,1,1,Low-cost
 Bratislava,Slovakia,2,2,Medium
-Nicosia,Cyprus,3,2,Expensive
+Nicosia,Cyprus,3,3,Expensive
 Ljubljana,Slovenia,2,2,Medium
 Sarajevo,Bosnia And Herzegovina,1,1,Low-cost
 Podgorica,Montenegro,1,1,Low-cost
-Bern,Switzerland,4,4,Very expensive
-Luxembourg,Luxembourg,4,3,Very expensive
-Reykjavik,Iceland,4,4,Very expensive
+Bern,Switzerland,5,5,Very expensive
+Luxembourg,Luxembourg,5,3,Very expensive
+Reykjavik,Iceland,5,5,Very expensive
 Valletta,Malta,3,3,Expensive
 Pristina,Kosovo (Disputed Territory),1,1,Low-cost
 Naples,Italy,2,2,Medium
 Marseille,France,2,2,Medium
-Leeds,United Kingdom,3,3,Expensive
+Leeds,United Kingdom,4,4,High transport and utilities
 Valencia,Spain,2,2,Medium
 Lodz,Poland,1,1,Low-cost
 Wroclaw,Poland,1,1,Low-cost
-Rotterdam,Netherlands,3,3,Expensive
+Rotterdam,Netherlands,4,4,High transport and utilities
 Gothenburg,Sweden,3,3,Expensive
 Antwerp,Belgium,3,3,Expensive
 Lyon,France,3,3,Expensive
-Zurich,Switzerland,4,4,Very expensive
+Zurich,Switzerland,5,5,Very expensive
 Brno,Czech Republic,2,2,Medium
 Novi Sad,Serbia,1,1,Low-cost
 Plovdiv,Bulgaria,1,1,Low-cost
 Varna,Bulgaria,1,1,Low-cost
-Utrecht,Netherlands,3,3,Expensive
+Utrecht,Netherlands,4,4,High transport and utilities
 Brest,Belarus,1,1,Low-cost
 Thessaloniki,Greece,2,2,Medium
 Cluj-Napoca,Romania,1,1,Low-cost
@@ -74,30 +74,30 @@ Graz,Austria,3,3,Expensive
 Kaunas,Lithuania,2,2,Medium
 Ostrava,Czech Republic,2,2,Medium
 Malmo,Sweden,3,3,Expensive
-Espoo,Finland,4,3,Very expensive
+Espoo,Finland,5,3,Very expensive
 Gent,Belgium,2,3,Medium
-Bergen,Norway,4,4,Very expensive
+Bergen,Norway,5,5,Very expensive
 Porto,Portugal,2,2,Medium
 Limassol,Cyprus,3,3,Expensive
-Aarhus,Denmark,4,3,Very expensive
+Aarhus,Denmark,5,3,Very expensive
 Kosice,Slovakia,2,2,Medium
 Tampere,Finland,3,3,Expensive
-Geneva,Switzerland,4,4,Very expensive
+Geneva,Switzerland,5,5,Very expensive
 Cork,Ireland,3,3,Expensive
 Linz,Austria,3,3,Expensive
 Debrecen,Hungary,1,1,Low-cost
 Banja Luka,Bosnia And Herzegovina,1,1,Low-cost
-Trondheim,Norway,4,4,Very expensive
+Trondheim,Norway,5,5,Very expensive
 Nis,Serbia,1,1,Low-cost
 Split,Croatia,1,2,Low-cost
 Patra,Greece,2,2,Medium
 Klaipeda,Lithuania,1,2,Low-cost
-Odense,Denmark,4,4,Very expensive
+Odense,Denmark,5,5,Very expensive
 Mostar,Bosnia And Herzegovina,1,1,Low-cost
 Szeged,Hungary,1,1,Low-cost
 Tetovo,North Macedonia,1,1,Low-cost
 Vlore,Albania,1,1,Low-cost
-Rijeka,Croatia,1,2,Low-cost
+Rijeka,Croatia,1,1,Low-cost
 Durres,Albania,1,1,Low-cost
 Maribor,Slovenia,2,2,Medium
 Tartu,Estonia,2,2,Medium
