@@ -27,6 +27,7 @@ europe = [
     "Slovenia", "Spain", "Sweden", "Switzerland", "Ukraine", "United Kingdom",
 ]
 cities = good[good["country"].isin(europe)]
+cities = cities[~cities["city"].isin(["Novosibirsk", "Yekaterinburg"])]  # these two are in Asia
 print("European cities:", len(cities))
 
 # 4. The 15 variables

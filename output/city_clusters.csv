@@ -9,19 +9,19 @@ Rome,Italy,3,3,Expensive
 Kyiv,Ukraine,1,1,Low-cost
 Minsk,Belarus,1,1,Low-cost
 Vienna,Austria,3,3,Expensive
-Bucharest,Romania,1,1,Low-cost
+Bucharest,Romania,1,2,Low-cost
 Hamburg,Germany,3,3,Expensive
 Brussels,Belgium,3,3,Expensive
 Warsaw,Poland,1,2,Low-cost
 Budapest,Hungary,1,1,Low-cost
-Novosibirsk,Russia,1,1,Low-cost
 Munich,Germany,3,3,Expensive
-Yekaterinburg,Russia,1,1,Low-cost
 Kharkiv,Ukraine,1,1,Low-cost
 Belgrade,Serbia,1,2,Low-cost
-Milan,Italy,4,3,Very expensive
+Milan,Italy,3,3,Expensive
 Prague,Czech Republic,2,2,Medium
 Sofia,Bulgaria,1,2,Low-cost
+Kazan,Russia,1,1,Low-cost
+Nizhniy Novgorod,Russia,1,1,Low-cost
 Birmingham,United Kingdom,2,2,Medium
 Copenhagen,Denmark,4,4,Very expensive
 Odesa,Ukraine,1,1,Low-cost
@@ -97,7 +97,7 @@ Mostar,Bosnia And Herzegovina,1,1,Low-cost
 Szeged,Hungary,1,1,Low-cost
 Tetovo,North Macedonia,1,1,Low-cost
 Vlore,Albania,1,1,Low-cost
-Rijeka,Croatia,1,1,Low-cost
+Rijeka,Croatia,1,2,Low-cost
 Durres,Albania,1,1,Low-cost
 Maribor,Slovenia,2,2,Medium
 Tartu,Estonia,2,2,Medium
