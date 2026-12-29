@@ -1,17 +1,17 @@
-,Low-cost,Expensive,Very expensive
-cities,64.0,36.0,11.0
-meal_cheap,8.13,15.59,22.04
-mcmeal,5.91,9.05,13.3
-cappuccino,2.03,3.4,4.99
-milk,1.06,1.26,1.76
-bread,0.94,1.93,3.14
-chicken,6.13,9.82,16.94
-tomatoes,2.13,3.0,4.04
-transport_pass,27.48,66.87,69.68
-gasoline,1.63,2.01,2.13
-utilities,159.3,195.84,214.35
-internet,19.72,38.07,49.42
-gym,34.11,45.77,53.43
-cinema,6.53,12.92,16.63
-rent_centre,495.52,1132.2,1462.72
-salary,913.38,2534.9,4298.21
+,Low-cost,Medium,Expensive,Very expensive
+cities,39.0,28.0,31.0,13.0
+meal_cheap,6.75,10.81,15.69,20.83
+mcmeal,5.12,7.35,9.03,12.65
+cappuccino,1.71,2.52,3.42,4.88
+milk,1.05,1.07,1.28,1.69
+bread,0.78,1.26,1.85,3.17
+chicken,5.4,7.55,9.67,16.2
+tomatoes,1.86,2.46,3.03,4.01
+transport_pass,21.97,37.79,66.95,71.21
+gasoline,1.47,1.95,1.95,2.15
+utilities,126.33,209.51,202.02,197.81
+internet,14.81,29.04,38.33,45.69
+gym,30.02,39.04,47.41,52.61
+cinema,5.4,8.77,12.76,16.41
+rent_centre,384.92,673.63,1164.71,1432.9
+salary,679.3,1402.76,2499.64,4102.04

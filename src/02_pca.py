@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # load clean data
 df = pd.read_csv(ROOT / "data" / "cities_clean.csv")
-variables = list(df.columns[2:])
+variables = [c for c in df.columns[2:] if c != "salary"]
 X = df[variables]
 n, p = X.shape
 print("Cities:", n, " Variables:", p)
